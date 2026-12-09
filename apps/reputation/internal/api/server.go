@@ -69,7 +69,7 @@ func New(cfg Config) *Server {
 	s.mux.HandleFunc("GET /v1/lookup", s.lookup)
 	s.registerDelisting()
 	s.mux.HandleFunc("POST /v1/forget", s.forget)
-	s.mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { w.Write([]byte("ok")) })
+	s.mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("ok")) })
 	s.mux.HandleFunc("GET /readyz", s.ready)
 	s.mux.Handle("GET /metrics", cfg.Metrics)
 	return s
@@ -243,7 +243,7 @@ func (s *Server) ready(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusServiceUnavailable, "store unavailable")
 		return
 	}
-	w.Write([]byte("ok"))
+	_, _ = w.Write([]byte("ok"))
 }
 
 func (s *Server) internal(w http.ResponseWriter, op string, err error) {

@@ -54,9 +54,9 @@ func TestFetchRetriesAndGuards(t *testing.T) {
 				w.WriteHeader(http.StatusBadGateway)
 				return
 			}
-			w.Write([]byte(body))
+			_, _ = w.Write([]byte(body))
 		case "/tiny":
-			w.Write([]byte("http://one.example/\n"))
+			_, _ = w.Write([]byte("http://one.example/\n"))
 		default:
 			http.NotFound(w, r)
 		}

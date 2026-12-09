@@ -68,9 +68,8 @@ class CircuitBreaker:
     def allow(self) -> bool:
         if self._opened_at is None:
             return True
-        if self._clock() - self._opened_at >= self.cooldown_s:
-            return True  # half-open: let one request probe the provider
-        return False
+        # Half-open once the cooldown has passed: let one request probe the provider.
+        return self._clock() - self._opened_at >= self.cooldown_s
 
     def success(self) -> None:
         self._failures, self._opened_at = 0, None

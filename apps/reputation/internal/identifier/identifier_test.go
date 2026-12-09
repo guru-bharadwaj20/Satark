@@ -41,7 +41,8 @@ func TestMask(t *testing.T) {
 
 func TestHasherStable(t *testing.T) {
 	h := NewHasher("pepper")
-	if h.Subject(Phone, "9000000001") != h.Subject(Phone, "9000000001") {
+	first, second := h.Subject(Phone, "9000000001"), h.Subject(Phone, "9000000001")
+	if first != second {
 		t.Fatal("hash not stable")
 	}
 	if h.Subject(Phone, "9000000001") == NewHasher("other").Subject(Phone, "9000000001") {

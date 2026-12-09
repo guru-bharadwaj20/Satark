@@ -15,16 +15,19 @@ terraform {
 }
 
 variable "project" {
-  type    = string
-  default = "satark"
+  description = "Value of the mandatory Project tag."
+  type        = string
+  default     = "satark"
 }
 
 variable "owner" {
-  type = string
+  description = "Value of the mandatory Owner tag."
+  type        = string
 }
 
 variable "environment" {
-  type = string
+  description = "Environment name, used in names and the Environment tag."
+  type        = string
 }
 
 variable "unused_access_age_days" {
@@ -85,9 +88,11 @@ resource "aws_accessanalyzer_archive_rule" "accepted" {
 }
 
 output "external_analyzer_arn" {
-  value = aws_accessanalyzer_analyzer.external.arn
+  description = "ARN of the external-access analyzer."
+  value       = aws_accessanalyzer_analyzer.external.arn
 }
 
 output "unused_analyzer_arn" {
-  value = aws_accessanalyzer_analyzer.unused.arn
+  description = "ARN of the unused-access analyzer."
+  value       = aws_accessanalyzer_analyzer.unused.arn
 }

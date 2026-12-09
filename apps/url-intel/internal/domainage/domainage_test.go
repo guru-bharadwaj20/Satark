@@ -20,9 +20,9 @@ func rdapServer(t *testing.T) *httptest.Server {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch strings.TrimPrefix(r.URL.Path, "/domain/") {
 		case "fresh-kyc-update.example":
-			w.Write([]byte(`{"events":[{"eventAction":"last changed","eventDate":"2026-09-25T00:00:00Z"},{"eventAction":"registration","eventDate":"2026-09-20T10:00:00Z"}]}`))
+			_, _ = w.Write([]byte(`{"events":[{"eventAction":"last changed","eventDate":"2026-09-25T00:00:00Z"},{"eventAction":"registration","eventDate":"2026-09-20T10:00:00Z"}]}`))
 		case "old.example":
-			w.Write([]byte(`{"events":[{"eventAction":"registration","eventDate":"1999-01-01T00:00:00Z"}]}`))
+			_, _ = w.Write([]byte(`{"events":[{"eventAction":"registration","eventDate":"1999-01-01T00:00:00Z"}]}`))
 		default:
 			http.NotFound(w, r)
 		}
@@ -49,10 +49,10 @@ func whoisServer(t *testing.T, responses map[string]string) string {
 				defer c.Close()
 				q, _ := bufio.NewReader(c).ReadString('\n')
 				if r, ok := responses[strings.TrimSpace(q)]; ok {
-					c.Write([]byte(r))
+					_, _ = c.Write([]byte(r))
 					return
 				}
-				c.Write([]byte("No match\n"))
+				_, _ = c.Write([]byte("No match\n"))
 			}(c)
 		}
 	}()

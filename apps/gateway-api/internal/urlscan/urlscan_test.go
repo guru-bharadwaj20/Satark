@@ -17,24 +17,24 @@ func fakeURLIntel(t *testing.T) *httptest.Server {
 			return
 		}
 		var req struct{ URL string }
-		json.NewDecoder(r.Body).Decode(&req)
+		_ = json.NewDecoder(r.Body).Decode(&req)
 		switch {
 		case strings.Contains(req.URL, "slow"):
 			time.Sleep(200 * time.Millisecond)
 		case strings.Contains(req.URL, "ftp:"):
 			w.WriteHeader(http.StatusUnprocessableEntity)
-			w.Write([]byte(`{"error":"invalid input: only http and https urls are supported"}`))
+			_, _ = w.Write([]byte(`{"error":"invalid input: only http and https urls are supported"}`))
 			return
 		case strings.Contains(req.URL, "broken"):
 			w.WriteHeader(http.StatusInternalServerError)
 			return
 		case strings.Contains(req.URL, "phish"):
-			w.Write([]byte(`{"target":{"normalized":"http://phish.example/","final_url":"http://phish.example/"},
+			_, _ = w.Write([]byte(`{"target":{"normalized":"http://phish.example/","final_url":"http://phish.example/"},
 				"signals":[{"id":"feed.url_listed","severity":"high","weight":70,"detail":"listed by openphish"},
 				           {"id":"domain.very_new","severity":"high","weight":30,"detail":"registered 3 days ago"}],"score":100}`))
 			return
 		}
-		w.Write([]byte(`{"target":{"normalized":"https://uidai.gov.in/","final_url":"https://uidai.gov.in/"},
+		_, _ = w.Write([]byte(`{"target":{"normalized":"https://uidai.gov.in/","final_url":"https://uidai.gov.in/"},
 			"signals":[{"id":"allowlist.official","severity":"info","weight":-40,"detail":"official"}],"score":0,"allowlisted":"official .gov.in domain"}`))
 	}))
 	t.Cleanup(srv.Close)
@@ -54,14 +54,18 @@ func TestHandler(t *testing.T) {
 
 	rec := do(h, `{"url":"http://phish.example"}`)
 	var resp Response
-	json.Unmarshal(rec.Body.Bytes(), &resp)
+	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
+		t.Fatal(err)
+	}
 	if rec.Code != 200 || resp.Verdict != VerdictDangerous || len(resp.Reasons) != 2 || resp.Reasons[0] != "listed by openphish" {
 		t.Fatalf("%d %+v", rec.Code, resp)
 	}
 
 	rec = do(h, `{"url":"https://uidai.gov.in"}`)
 	resp = Response{}
-	json.Unmarshal(rec.Body.Bytes(), &resp)
+	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
+		t.Fatal(err)
+	}
 	if resp.Verdict != VerdictNoRedFlags || !resp.Official || resp.Headline != "No red flags found" {
 		t.Fatalf("%+v", resp)
 	}

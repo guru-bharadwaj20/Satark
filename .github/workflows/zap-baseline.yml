@@ -22,6 +22,8 @@ concurrency:
 jobs:
   zap-baseline:
     name: ZAP baseline
+    # Nothing to scan until a target is configured; skip instead of failing.
+    if: inputs.target != '' || vars.ZAP_TARGET_URL != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:

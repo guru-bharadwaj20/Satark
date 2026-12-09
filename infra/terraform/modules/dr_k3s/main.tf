@@ -59,6 +59,7 @@ resource "aws_security_group" "dr" {
   }
 
   egress {
+    description = "All outbound: apt, container images and the backup bucket"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
@@ -110,6 +111,7 @@ resource "aws_iam_role_policy_attachment" "ssm" {
 resource "aws_iam_instance_profile" "dr" {
   name_prefix = "${var.name}-"
   role        = aws_iam_role.dr.name
+  tags        = local.tags
 }
 
 resource "aws_instance" "dr" {
@@ -119,6 +121,7 @@ resource "aws_instance" "dr" {
   vpc_security_group_ids = [aws_security_group.dr.id]
   iam_instance_profile   = aws_iam_instance_profile.dr.name
   key_name               = var.key_name
+  ebs_optimized          = true
 
   metadata_options {
     http_tokens = "required"

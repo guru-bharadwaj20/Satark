@@ -14,8 +14,12 @@ import (
 
 func setup(t *testing.T) (*Store, *miniredis.Miniredis) {
 	mr := miniredis.RunT(t)
-	mr.SAdd("satark:feed:openphish:urls", "http://phish.example/login")
-	mr.SAdd("satark:feed:urlhaus:hosts", "malware-dl.example")
+	if _, err := mr.SAdd("satark:feed:openphish:urls", "http://phish.example/login"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := mr.SAdd("satark:feed:urlhaus:hosts", "malware-dl.example"); err != nil {
+		t.Fatal(err)
+	}
 	mr.HSet(MetaKey, "openphish:last_success", "1790000000", "openphish:count", "1234")
 	return &Store{C: redis.NewClient(&redis.Options{Addr: mr.Addr()}), Feeds: DefaultFeeds}, mr
 }

@@ -99,7 +99,9 @@ func signalIDs(rep *analyzer.Report) map[string]bool {
 
 func TestPhishingShortLink(t *testing.T) {
 	a, _, mr := pipeline(t)
-	mr.SAdd("satark:feed:openphish:urls", "https://hdfcbank-kyc-update.example/verify?ref=sms")
+	if _, err := mr.SAdd("satark:feed:openphish:urls", "https://hdfcbank-kyc-update.example/verify?ref=sms"); err != nil {
+		t.Fatal(err)
+	}
 
 	rep, err := a.Analyze(context.Background(), "https://bit.ly/3kycUPD")
 	if err != nil {

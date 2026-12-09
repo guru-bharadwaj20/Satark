@@ -20,6 +20,15 @@ terraform {
   }
 }
 
+locals {
+  tags = {
+    Project     = "satark"
+    Environment = "dr"
+    Owner       = var.owner
+    ManagedBy   = "terraform"
+  }
+}
+
 provider "aws" {
   region = var.region
 }
@@ -29,31 +38,44 @@ module "dr" {
   backup_bucket = var.backup_bucket
   admin_cidrs   = var.admin_cidrs
   k3s_version   = var.k3s_version
+  tags          = local.tags
 }
 
 variable "region" {
-  type    = string
-  default = "ap-south-1"
+  description = "AWS region for the DR node."
+  type        = string
+  default     = "ap-south-1"
 }
 
 variable "backup_bucket" {
-  type    = string
-  default = "satark-backups-prod"
+  description = "Bucket holding the Velero backups to restore from."
+  type        = string
+  default     = "satark-backups-prod"
 }
 
 variable "admin_cidrs" {
-  type = list(string)
+  description = "CIDRs allowed to reach the Kubernetes API."
+  type        = list(string)
 }
 
 variable "k3s_version" {
-  type    = string
-  default = "v1.31.2+k3s1"
+  description = "k3s release to install on the DR node."
+  type        = string
+  default     = "v1.31.2+k3s1"
+}
+
+variable "owner" {
+  description = "Owner tag value."
+  type        = string
+  default     = "guru-bharadwaj20"
 }
 
 output "dr_public_ip" {
-  value = module.dr.public_ip
+  description = "Elastic IP of the DR node."
+  value       = module.dr.public_ip
 }
 
 output "dr_instance_id" {
-  value = module.dr.instance_id
+  description = "EC2 instance ID of the DR node."
+  value       = module.dr.instance_id
 }

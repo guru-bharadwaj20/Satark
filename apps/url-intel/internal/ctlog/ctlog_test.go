@@ -15,12 +15,12 @@ func server(t *testing.T) *httptest.Server {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Query().Get("q") {
 		case "new-phish.example":
-			w.Write([]byte(`[{"entry_timestamp":"2026-09-29T11:00:00.123","not_before":"2026-09-29T10:00:00"},
+			_, _ = w.Write([]byte(`[{"entry_timestamp":"2026-09-29T11:00:00.123","not_before":"2026-09-29T10:00:00"},
 			                 {"entry_timestamp":"2026-09-30T11:00:00","not_before":"2026-09-30T10:00:00"}]`))
 		case "old.example":
-			w.Write([]byte(`[{"entry_timestamp":"2015-01-01T00:00:00","not_before":"2015-01-01T00:00:00"}]`))
+			_, _ = w.Write([]byte(`[{"entry_timestamp":"2015-01-01T00:00:00","not_before":"2015-01-01T00:00:00"}]`))
 		default:
-			w.Write([]byte(`[]`))
+			_, _ = w.Write([]byte(`[]`))
 		}
 	}))
 	t.Cleanup(srv.Close)

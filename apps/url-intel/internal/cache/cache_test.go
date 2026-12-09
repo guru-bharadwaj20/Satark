@@ -62,12 +62,12 @@ func TestCacheHitAndTTL(t *testing.T) {
 
 func TestRiskyAndPartialTTL(t *testing.T) {
 	a, mr := newCache(t, &counting{score: 80})
-	a.Analyze(context.Background(), "https://bad.example/")
+	_, _ = a.Analyze(context.Background(), "https://bad.example/")
 	if ttl := mr.TTL(Key("https://bad.example/")); ttl != 6*time.Hour {
 		t.Fatalf("risky ttl %v", ttl)
 	}
 	b, mr2 := newCache(t, &counting{score: 80, err: "timeout"})
-	b.Analyze(context.Background(), "https://bad.example/")
+	_, _ = b.Analyze(context.Background(), "https://bad.example/")
 	if ttl := mr2.TTL(Key("https://bad.example/")); ttl != 5*time.Minute {
 		t.Fatalf("partial ttl %v", ttl)
 	}

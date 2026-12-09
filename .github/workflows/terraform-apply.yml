@@ -44,6 +44,9 @@ env:
 
 jobs:
   targets:
+    # Pushes skip until AWS is wired up (TF_STATE_BUCKET set). A manual run
+    # still goes ahead, so a missing setup shows up as an error there.
+    if: github.event_name == 'workflow_dispatch' || vars.TF_STATE_BUCKET != ''
     runs-on: ubuntu-24.04
     outputs:
       envs: ${{ steps.pick.outputs.envs }}

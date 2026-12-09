@@ -25,11 +25,11 @@ func TestLookup(t *testing.T) {
 		}
 		for _, e := range req.ThreatInfo.ThreatEntries {
 			if e.URL == "http://phish.example/login" {
-				w.Write([]byte(`{"matches":[{"threatType":"SOCIAL_ENGINEERING","platformType":"ANY_PLATFORM","threat":{"url":"http://phish.example/login"}}]}`))
+				_, _ = w.Write([]byte(`{"matches":[{"threatType":"SOCIAL_ENGINEERING","platformType":"ANY_PLATFORM","threat":{"url":"http://phish.example/login"}}]}`))
 				return
 			}
 		}
-		w.Write([]byte(`{}`))
+		_, _ = w.Write([]byte(`{}`))
 	}))
 	defer srv.Close()
 

@@ -80,6 +80,7 @@ resource "aws_iam_role_policy_attachment" "invoke" {
 
 # Optional: model invocation logging (metadata only by default; no prompt bodies).
 resource "aws_cloudwatch_log_group" "invocations" {
+  #checkov:skip=CKV_AWS_338:Metadata-only invocation logs; 30 days by default keeps them near-free
   count             = var.enable_invocation_logging ? 1 : 0
   name              = "/satark/bedrock/${var.name}"
   retention_in_days = var.log_retention_days

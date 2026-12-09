@@ -26,6 +26,7 @@ locals {
 }
 
 resource "aws_iam_user" "backup" {
+  #checkov:skip=CKV_AWS_273:On-prem cluster has no SSO or IRSA; Velero and CNPG need a scoped machine user
   for_each = local.users
 
   name          = "${var.project}-${var.environment}-${each.key}-backup"
@@ -45,7 +46,7 @@ data "aws_iam_policy_document" "backup" {
     condition {
       test     = "StringLike"
       variable = "s3:prefix"
-      values   = ["${each.value.prefix}", "${each.value.prefix}*"]
+      values   = [each.value.prefix, "${each.value.prefix}*"]
     }
   }
 
@@ -101,6 +102,7 @@ data "aws_iam_policy_document" "backup" {
 }
 
 resource "aws_iam_user_policy" "backup" {
+  #checkov:skip=CKV_AWS_40:Single-purpose machine user per bucket; a group adds nothing
   for_each = local.users
 
   name   = "${each.key}-bucket-scoped"

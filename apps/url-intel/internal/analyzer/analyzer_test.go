@@ -12,7 +12,6 @@ import (
 type fakeCheck struct {
 	name   string
 	weight int
-	threat bool
 }
 
 func (f fakeCheck) Name() string { return f.name }

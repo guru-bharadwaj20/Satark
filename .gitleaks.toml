@@ -30,6 +30,8 @@ paths = [
   '''(^|/)pub-cert\.pem$''',
   # Lockfiles contain integrity hashes that look like secrets.
   '''(^|/)(go\.sum|package-lock\.json|pnpm-lock\.yaml|poetry\.lock|uv\.lock)$''',
+  # The redaction tests need fake values shaped like real credentials.
+  '''^apps/opsbot/tests/test_redact\.py$''',
 ]
 regexes = [
   # Obvious placeholders in docs, fixtures and examples.

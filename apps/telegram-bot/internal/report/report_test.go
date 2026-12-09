@@ -84,7 +84,7 @@ func TestClient(t *testing.T) {
 			return
 		}
 		w.WriteHeader(http.StatusAccepted)
-		w.Write([]byte(`{"status":"duplicate"}`))
+		_, _ = w.Write([]byte(`{"status":"duplicate"}`))
 	}))
 	defer srv.Close()
 	st, err := NewClient(srv.URL).Submit(context.Background(), "phone", "x", "other", "tg:1")
