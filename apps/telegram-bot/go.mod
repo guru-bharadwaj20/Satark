@@ -1,6 +1,6 @@
 module github.com/guru-bharadwaj20/satark/apps/telegram-bot
 
-go 1.23
+go 1.27
 
 require (
 	github.com/nats-io/nats-server/v2 v2.10.22

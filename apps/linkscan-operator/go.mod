@@ -1,6 +1,6 @@
 module github.com/guru-bharadwaj20/satark/apps/linkscan-operator
 
-go 1.23
+go 1.27
 
 require (
 	github.com/go-logr/logr v1.4.2

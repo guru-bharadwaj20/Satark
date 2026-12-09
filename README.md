@@ -3,7 +3,7 @@
 **A scam-check assistant for everyday digital payments — forward it the message before you tap the link.**
 
 [![CI](https://img.shields.io/badge/CI-13_workflows-2ea44f?logo=githubactions&logoColor=white)](.github/workflows)
-[![Go](https://img.shields.io/badge/Go-1.23-00ADD8?logo=go&logoColor=white)](apps/gateway-api/go.mod)
+[![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)](apps/gateway-api/go.mod)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](apps/text-analyzer/pyproject.toml)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-kubeadm-326CE5?logo=kubernetes&logoColor=white)](infra/ansible)
 [![Terraform](https://img.shields.io/badge/Terraform-AWS-844FBA?logo=terraform&logoColor=white)](infra/terraform)

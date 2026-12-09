@@ -98,9 +98,11 @@ jobs:
           fi
       - name: validate raw GitOps manifests
         run: |
-          # Helm values, checkov config and the secrets inventory aren't k8s objects.
+          # Helm values, checkov config and the secrets inventory aren't k8s objects,
+          # and kustomize patches only hold the fields they change.
           find gitops policies -name '*.yaml' -not -name 'values.yaml' \
             -not -name '*-values.yaml' -not -name 'kustomization.yaml' \
+            -not -name '*-patch.yaml' \
             -not -name 'secrets-inventory.yaml' -not -path 'policies/checkov/*' 2>/dev/null \
             | xargs -r kubeconform -strict -summary -ignore-missing-schemas \
                 -kubernetes-version "$KUBERNETES_VERSION" \

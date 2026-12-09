@@ -7,3 +7,7 @@ AVD-AWS-0104
 AVD-AWS-0178
 # Bucket access logging is not enabled (it would need another bucket); CloudTrail covers management events.
 AVD-AWS-0089
+# SSE-S3 is acceptable for the state bucket (same call as CKV_AWS_145 in checkov).
+AVD-AWS-0132
+# The alerts topic only carries CloudWatch alarm emails, so the AWS-managed SNS key is enough.
+AVD-AWS-0136

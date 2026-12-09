@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 # Build context: apps/gateway-api
 
-FROM golang:1.23-bookworm AS build
+FROM golang:1.27-bookworm AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod go mod download

@@ -1,6 +1,6 @@
 module github.com/guru-bharadwaj20/satark/tools/kubectl-satark
 
-go 1.23
+go 1.27
 
 require (
 	k8s.io/api v0.31.3

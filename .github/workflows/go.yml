@@ -62,9 +62,9 @@ jobs:
       - name: go vet
         run: go vet ./...
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v6
+        uses: golangci/golangci-lint-action@v9
         with:
-          version: v1.62.2
+          version: v2.15.0
           working-directory: ${{ matrix.module }}
           args: --timeout=5m
       - name: go test

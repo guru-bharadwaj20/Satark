@@ -1,0 +1,18 @@
+version: "2"
+
+# Shared by every Go module in the repo (golangci-lint looks in parent
+# directories for its config). It keeps the v1 defaults this repo was linted
+# with: the standard linters, v1's exclusions for unchecked Close and similar
+# calls, and staticcheck without the style (ST) and quick-fix (QF) checks.
+linters:
+  default: standard
+  exclusions:
+    presets:
+      - std-error-handling
+      - common-false-positives
+  settings:
+    staticcheck:
+      checks:
+        - all
+        - -ST*
+        - -QF*

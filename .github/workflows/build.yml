@@ -26,7 +26,8 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_PREFIX: ghcr.io/${{ github.repository }}
+  # Image references must be lowercase, and github.repository has a capital S.
+  IMAGE_PREFIX: ghcr.io/guru-bharadwaj20/satark
   PLATFORMS: linux/amd64,linux/arm64
 
 jobs:
@@ -115,7 +116,9 @@ jobs:
       - name: build image for scanning
         uses: docker/build-push-action@v6
         with:
-          context: apps/${{ matrix.service }}
+          # text-analyzer bundles rules/, so it builds from the repository root.
+          context: ${{ matrix.service == 'text-analyzer' && '.' || format('apps/{0}', matrix.service) }}
+          file: apps/${{ matrix.service }}/Dockerfile
           load: true
           tags: scan/${{ matrix.service }}:${{ github.sha }}
           cache-from: type=gha,scope=${{ matrix.service }}
@@ -145,7 +148,9 @@ jobs:
         id: build
         uses: docker/build-push-action@v6
         with:
-          context: apps/${{ matrix.service }}
+          # text-analyzer bundles rules/, so it builds from the repository root.
+          context: ${{ matrix.service == 'text-analyzer' && '.' || format('apps/{0}', matrix.service) }}
+          file: apps/${{ matrix.service }}/Dockerfile
           platforms: ${{ env.PLATFORMS }}
           push: ${{ env.PUSH == 'true' }}
           tags: ${{ steps.meta.outputs.tags }}
